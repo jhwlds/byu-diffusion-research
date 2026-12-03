@@ -227,6 +227,22 @@ To verify that near-zero cross-model GP values were not caused by implementation
 | Cross-model Success pair (Noise 164) | -0.000131 |
 | Cross-model Failure pair (Noise 885) | -0.000184 |
 
+![Same-model input](visualizations/fs_gp_sanity_controls_20261203/noise164_seed0_same_input.png)
+
+*Noise 164, model seed 0 at τ=0. This is the input for “same model, same input” and “same checkpoint, independently loaded.”*
+
+![Perturbed input](visualizations/fs_gp_sanity_controls_20261203/noise164_seed0_perturbation.png)
+
+*Same model and noise ID. Right of the original is an N(0, 0.001) perturbation; the third panel is the absolute difference scaled by 100.*
+
+![Noise 164 pair](visualizations/fs_gp_tau0_pair_gallery_20261203_v2/success/pair_0164.png)
+
+*Cross-model Success pair: Noise 164, seeds 0 and 4.*
+
+![Noise 885 pair](visualizations/fs_gp_tau0_pair_gallery_20261203_v2/failure/pair_0885.png)
+
+*Cross-model Failure pair: Noise 885, seeds 2 and 4.*
+
 The original GP values were reproduced within 0.0000003. Gradient norms were nonzero, and changing the random projection seed preserved near-zero GP in both tested pairs.
 
 These checks support that the observed near-zero GP is not a numerical or implementation artifact in the tested cases.
