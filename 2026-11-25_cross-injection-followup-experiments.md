@@ -2,11 +2,14 @@
 
 ## Abstract
 
-We extend the Phase 4 cross-injection gradient-proximity study in two directions. **Experiment 1 (Small Timestep Extension)** adds injection timesteps τ ∈ {150, 100, 50, 25, 10} to the original {800, 600, 400, 200}, yielding a nine-point curve at EMA checkpoint 46k with 100 fixed noise anchors and two projection sets (K = 32). **One-Step** switching gaps do **not** shrink monotonically toward τ = 10; among the **nine measured injection τ values**, the largest One-Step disruption occurs at **τ = 600** (NDCG gap ≈ 0.315). **Experiment 2 (Canonical A-full vs B-full baseline)** compares independently denoised Model A and Model B final gradient neighborhoods using the **same** rank-grade NDCG@10 and top-10 overlap definitions. After invalidating legacy audit latents, the **official** structural baseline is rank NDCG@10 **0.1228** (top-10 overlap **0.1360**, projection-set mean). Re-analyzing cross-injection **A→B Full** under a **common A-full reference** shows higher endpoint alignment when Model A’s trajectory is shared longer before switching—not contradictory with Experiment 1’s τ-local reference.
+In our [previous cross-injection study](2026-11-10_cross-injection-gradient-proximity.md), we investigated how switching from Model A to Model B during denoising affects gradient neighborhood preservation at τ = 800, 600, 400, and 200.
 
-**Prior report (unchanged):** [2026-11-10_cross-injection-gradient-proximity.md](2026-11-10_cross-injection-gradient-proximity.md) (Phase 4 only).
+Two questions remained unanswered:
 
-**Notation:** `x_τ^A` = Model-A latent immediately **before** the DDIM update at injection τ; τ′ = next scheduler index. Display math uses `$$ … $$` where helpful.
+- **Experiment 1 — Small Timestep Extension:** Does the difference between A→A and A→B become smaller toward the end of denoising? To investigate this, we added five smaller timesteps: τ = 150, 100, 50, 25, and 10.
+- **Experiment 2 — Independent A/B Baseline:** How different are the final gradient neighborhoods of Models A and B without a shared denoising trajectory? To establish a baseline, we let both models independently denoise the same initial noise and compared their final gradient neighborhoods.
+
+These follow-up experiments aim to better understand the relationship between model switching, denoising history, and gradient neighborhood preservation.
 
 ---
 
