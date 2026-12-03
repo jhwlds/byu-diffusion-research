@@ -40,6 +40,22 @@ Using the same five independently trained FashionMNIST 32×32 U-Nets (EMA step *
 
 **Protocol note:** Do **not** mix dense and legacy trajectories for τ=0 LPIPS or final images; dense files omit τ=0 by design.
 
+### Sanity Checks
+
+To verify that near-zero cross-model GP values were not caused by implementation errors, we performed the following sanity checks.
+
+| Control | GP |
+|---|---:|
+| Same model, same input | 1.000000 |
+| Same checkpoint, independently loaded | 1.000000 |
+| Same model, slightly perturbed input | 0.999659 |
+| Cross-model Success pair (Noise 164) | -0.000131 |
+| Cross-model Failure pair (Noise 885) | -0.000184 |
+
+The original GP values were reproduced within 0.0000003. Gradient norms were nonzero, and changing the random projection seed preserved near-zero GP in both tested pairs.
+
+These checks support that the observed near-zero GP is not a numerical or implementation artifact in the tested cases.
+
 ---
 
 ## 2. Results — F vs S mean GP
