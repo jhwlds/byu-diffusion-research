@@ -159,15 +159,11 @@ def table_rows_from_csv(path: Path) -> list[str]:
     with path.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             tau = int(float(row["timestep"]))
-            lo = float(row["diff_bootstrap_ci95_low"])
-            hi = float(row["diff_bootstrap_ci95_high"])
             rows.append(
-                "| {tau} | {fm} | {sm} | {diff} | {ci} |".format(
+                "| {tau} | {fm} | {sm} |".format(
                     tau=tau,
                     fm=fmt_gp(row["failure_mean"]),
                     sm=fmt_gp(row["success_mean"]),
-                    diff=fmt_gp(row["diff_success_minus_failure"]),
-                    ci=fmt_gp_ci(lo, hi),
                 )
             )
     return rows
@@ -178,8 +174,6 @@ def write_report(index: dict) -> None:
     dense_rows = table_rows_from_csv(DENSE_CSV)
 
     body = f"""# FMNIST tiny cross-model — F/S cohorts, multi-τ gradient proximity, and τ=0 pair gallery
-
-**요약 (KR):** ckpt **46k**에서 τ=0 **max LPIPS** 상·하위 10%로 **Failure 100 / Success 100** noise를 고정하고, noise마다 **max-LPIPS 모델 쌍**에 대해 DDIM trajectory latent에서 **mid-block gradient proximity (GP)** 를 여러 τ에서 측정했다. 본 문서는 실험 설계·요약 표·**τ=0 최종 생성물(모델 쌍 200)** 시각 갤러리(GP·LPIPS를 각 타일 헤더에 표기)를 한곳에 모은다.
 
 ## Abstract
 
@@ -227,23 +221,23 @@ Using the same five independently trained FashionMNIST 32×32 U-Nets (EMA step *
 
 ### 2.1 Run A (sparse τ)
 
-| τ | F mean GP | S mean GP | S − F | Bootstrap 95% CI (S−F) |
-| ---:| ---:| ---:| ---:| --- |
+| τ | F mean GP | S mean GP |
+| ---:| ---:| ---:|
 {chr(10).join(sparse_rows)}
 
 _Source:_ `experiments/.../fs_gp_ckpt46000_20261124/analysis_timestep_extension/timestep_summary.csv` (n = 200 per τ)._
 
-**Reading guide:** At **τ = 999**, Failure trajectories show **higher** mean GP than Success (S−F < 0 with CI excluding 0). Toward **τ = 0**, group means shrink toward zero and the F/S gap loses significance (CI crosses 0 at τ = 0).
+**Reading guide:** At **τ = 999**, Failure mean GP is above Success; toward **τ = 0**, both group means move toward zero.
 
 ### 2.2 Run B (dense early τ)
 
-| τ | F mean GP | S mean GP | S − F | Bootstrap 95% CI (S−F) |
-| ---:| ---:| ---:| ---:| --- |
+| τ | F mean GP | S mean GP |
+| ---:| ---:| ---:|
 {chr(10).join(dense_rows)}
 
 _Source:_ `experiments/.../fs_gp_ckpt46000_dense_tau100_20261125/analysis/timestep_summary.csv`._
 
-The **999 → 500** grid shows the largest **Success − Failure** separation at **τ = 999**, with diminishing effect sizes toward mid-τ; see paired validation reports in the experiment folders for pair-24 controls and legacy overlap checks.
+The **999 → 500** grid shows the largest F/S mean separation at **τ = 999**, with diminishing effect sizes toward mid-τ; see paired validation reports in the experiment folders for pair-24 controls and legacy overlap checks.
 
 ---
 

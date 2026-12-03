@@ -1,7 +1,5 @@
 # FMNIST tiny cross-model — F/S cohorts, multi-τ gradient proximity, and τ=0 pair gallery
 
-**요약 (KR):** ckpt **46k**에서 τ=0 **max LPIPS** 상·하위 10%로 **Failure 100 / Success 100** noise를 고정하고, noise마다 **max-LPIPS 모델 쌍**에 대해 DDIM trajectory latent에서 **mid-block gradient proximity (GP)** 를 여러 τ에서 측정했다. 본 문서는 실험 설계·요약 표·**τ=0 최종 생성물(모델 쌍 200)** 시각 갤러리(GP·LPIPS를 각 타일 헤더에 표기)를 한곳에 모은다.
-
 ## Abstract
 
 Using the same five independently trained FashionMNIST 32×32 U-Nets (EMA step **46,000**) and **fixed noise** pool as the September 2026 tiny cross-model study, we anchor **100 Failure** and **100 Success** noise IDs by **τ=0 max LPIPS** (top / bottom decile). For each ID we take the **maximum-LPIPS model pair** (tie-break: lexicographic seeds). **Gradient proximity** is the cosine similarity of concatenated mid-block projected gradients on the **shared DDIM trajectory** latent at timestep **τ**. We report compact F vs S summary tables for the **sparse** five-snapshot run and the **dense** early-τ extension, then a full **τ=0 pair gallery** (LPIPS + GP@0 on every figure).
@@ -48,32 +46,32 @@ Using the same five independently trained FashionMNIST 32×32 U-Nets (EMA step *
 
 ### 2.1 Run A (sparse τ)
 
-| τ | F mean GP | S mean GP | S − F | Bootstrap 95% CI (S−F) |
-| ---:| ---:| ---:| ---:| --- |
-| 999 | 0.001481 | -0.000932 | -0.002413 | [-0.003114, -0.001730] |
-| 750 | 0.000364 | 0.000101 | -0.000263 | [-0.000596, 0.000055] |
-| 500 | -0.000189 | -0.000039 | 0.000150 | [0.000001, 0.000301] |
-| 250 | -0.000126 | -0.000048 | 0.000079 | [-0.000058, 0.000214] |
-| 0 | -0.000052 | -0.000029 | 0.000023 | [-0.000089, 0.000134] |
+| τ | F mean GP | S mean GP |
+| ---:| ---:| ---:|
+| 999 | 0.001481 | -0.000932 |
+| 750 | 0.000364 | 0.000101 |
+| 500 | -0.000189 | -0.000039 |
+| 250 | -0.000126 | -0.000048 |
+| 0 | -0.000052 | -0.000029 |
 
 _Source:_ `experiments/.../fs_gp_ckpt46000_20261124/analysis_timestep_extension/timestep_summary.csv` (n = 200 per τ)._
 
-**Reading guide:** At **τ = 999**, Failure trajectories show **higher** mean GP than Success (S−F < 0 with CI excluding 0). Toward **τ = 0**, group means shrink toward zero and the F/S gap loses significance (CI crosses 0 at τ = 0).
+**Reading guide:** At **τ = 999**, Failure mean GP is above Success; toward **τ = 0**, both group means move toward zero.
 
 ### 2.2 Run B (dense early τ)
 
-| τ | F mean GP | S mean GP | S − F | Bootstrap 95% CI (S−F) |
-| ---:| ---:| ---:| ---:| --- |
-| 999 | 0.001481 | -0.000932 | -0.002413 | [-0.003114, -0.001730] |
-| 900 | 0.001309 | -0.000537 | -0.001846 | [-0.002416, -0.001306] |
-| 800 | 0.000338 | -0.000018 | -0.000356 | [-0.000757, 0.000040] |
-| 700 | 0.000339 | 0.000091 | -0.000248 | [-0.000518, 0.000020] |
-| 600 | 0.000001 | 0.000050 | 0.000049 | [-0.000137, 0.000232] |
-| 500 | -0.000190 | -0.000037 | 0.000153 | [0.000004, 0.000303] |
+| τ | F mean GP | S mean GP |
+| ---:| ---:| ---:|
+| 999 | 0.001481 | -0.000932 |
+| 900 | 0.001309 | -0.000537 |
+| 800 | 0.000338 | -0.000018 |
+| 700 | 0.000339 | 0.000091 |
+| 600 | 0.000001 | 0.000050 |
+| 500 | -0.000190 | -0.000037 |
 
 _Source:_ `experiments/.../fs_gp_ckpt46000_dense_tau100_20261125/analysis/timestep_summary.csv`._
 
-The **999 → 500** grid shows the largest **Success − Failure** separation at **τ = 999**, with diminishing effect sizes toward mid-τ; see paired validation reports in the experiment folders for pair-24 controls and legacy overlap checks.
+The **999 → 500** grid shows the largest F/S mean separation at **τ = 999**, with diminishing effect sizes toward mid-τ; see paired validation reports in the experiment folders for pair-24 controls and legacy overlap checks.
 
 ---
 
